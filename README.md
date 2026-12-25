@@ -25,10 +25,10 @@ straight into an agent harness such as [lethe](https://github.com/tatra-labs/let
 | task | what the circuit computes | starting circuit | best reference here |
 |---|---|---:|---:|
 | `add32` | b ← a + b mod 2³² | 5,890 | **2,945** Gidney 2018 · 4,160 Cuccaro 2004 |
-| `compare32` | t ← t ⊕ [a < b] | 6,208 | |
-| `madd16` | p ← p + a·b mod 2³² | 160,528 | |
+| `compare32` | t ← t ⊕ [a < b] | 6,208 | **3,072** Gidney measurement-uncomputed borrow |
+| `madd16` | p ← p + a·b mod 2³² | 160,528 | **70,152** Gidney measurement-uncomputed half-adder |
 | `cmadd8` | x ← x + k·y if s = 0, else x + k·z | 14,112 | **6,912** conditional routing (the paper's first principle) |
-| `modinv251` | y ← y ⊕ x⁻¹ mod 251 | 80,500 | |
+| `modinv251` | y ← y ⊕ x⁻¹ mod 251 | 80,500 | **5,773** Measurement-uncomputed binary-tree QROM |
 
 <sub>Toffoli count × peak qubits, lower is better. Every number is measured by this repository's evaluator
 (`kickmix tasks` and `pytest` reproduce them). Starting circuits are deliberately plain: ripple carries uncomputed with
